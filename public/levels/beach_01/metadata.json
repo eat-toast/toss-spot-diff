@@ -1,0 +1,48 @@
+{
+  "id": "beach_01",
+  "theme": "beach",
+  "originalImage": "/levels/beach_01/original.png",
+  "modifiedImage": "/levels/beach_01/modified.png",
+  "status": "connected_to_game",
+  "imageSize": {
+    "width": 1024,
+    "height": 1536
+  },
+  "differences": [
+    {
+      "id": "umbrella-mark",
+      "x": 226,
+      "y": 719,
+      "radius": 52,
+      "description": "파라솔에 파란 점 무늬가 추가됨"
+    },
+    {
+      "id": "surfboard-stripe",
+      "x": 392,
+      "y": 907,
+      "radius": 50,
+      "description": "서핑보드 가운데 줄무늬 색상이 초록색으로 변경됨"
+    },
+    {
+      "id": "castle-flag",
+      "x": 679,
+      "y": 861,
+      "radius": 34,
+      "description": "모래성 깃발 색상이 파란색으로 변경됨"
+    },
+    {
+      "id": "beach-ball",
+      "x": 890,
+      "y": 1082,
+      "radius": 58,
+      "description": "비치볼에 보라색 패널이 추가됨"
+    },
+    {
+      "id": "missing-shell",
+      "x": 505,
+      "y": 1430,
+      "radius": 54,
+      "description": "가운데 조개가 모래로 덮여 사라짐"
+    }
+  ]
+}
