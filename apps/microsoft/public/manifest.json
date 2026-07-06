@@ -1,0 +1,9 @@
+{
+  "name": "Spot the Difference",
+  "short_name": "Spot Diff",
+  "description": "A simple spot-the-difference puzzle game.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3182f6"
+}

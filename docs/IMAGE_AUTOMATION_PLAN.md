@@ -104,7 +104,7 @@ Toss 틀린그림찾기 게임에 새 이미지 세트를 반복적으로 추가
 }
 ```
 
-현재 게임의 SVG 기반 좌표 규칙과 다르게 실제 이미지 기반 레벨은 픽셀 좌표를 사용할 가능성이 큽니다. 이미지 렌더링 방식이 정해지면, 픽셀 좌표를 화면 비율에 맞게 변환하는 공통 함수를 만들어야 합니다.
+현재 게임은 이미지 기반 레벨의 픽셀 좌표를 사용합니다. 새 레벨도 원본 이미지 좌표계를 기준으로 저장하고, 화면 비율 변환은 공통 렌더링 코드가 맡습니다.
 
 ## 5. Game Update
 
@@ -161,11 +161,11 @@ MVP QA 흐름:
 
 ```bash
 npm run lint
-npm run build
-npm run deploy
+npm run build:toss
+npm run build:ms
 ```
 
-`npm run build`는 Toss 콘솔 업로드용 `.ait` 파일을 생성합니다.
+`npm run build:toss`는 Toss 콘솔 업로드용 `.ait` 파일을 생성하고, `npm run build:ms`는 Microsoft Store 포장 전 확인할 웹 빌드를 생성합니다.
 
 ## MVP Scope
 
@@ -178,7 +178,7 @@ npm run deploy
 5. 정답 좌표는 사람이 확인해서 보정할 수 있게 합니다.
 6. 레벨 JSON을 생성합니다.
 7. 게임에서 해당 레벨을 불러옵니다.
-8. `npm run lint`, `npm run build`까지 확인합니다.
+8. `npm run lint`, `npm run build:toss`, `npm run build:ms`까지 확인합니다.
 
 이 흐름이 안정되면 이미지 수를 10장으로 늘리고, 여러 주제를 배치 생성하도록 확장합니다.
 
@@ -187,7 +187,7 @@ npm run deploy
 - 이미지 생성 API는 무엇을 사용할 것인가?
 - 원본 이미지와 수정 이미지를 같은 스타일로 안정적으로 유지할 수 있는가?
 - 차이점 좌표를 AI가 직접 제안하게 할 것인가, 사람이 검수하게 할 것인가?
-- 현재 SVG 기반 레벨 구조를 이미지 기반 레벨 구조와 어떻게 함께 지원할 것인가?
+- 여러 이미지 기반 레벨을 어떤 데이터 파일에서 선택할 것인가?
 - 배포는 수동 업로드를 유지할 것인가, `npm run deploy`까지 자동화할 것인가?
 
 ## Recommended Next Step
@@ -196,9 +196,9 @@ npm run deploy
 
 그 다음 순서:
 
-1. `public/levels/...` 구조 추가
+1. `packages/game-core/src/levels/...` 구조 추가
 2. 이미지 기반 레벨 JSON 타입 정의
-3. 기존 SVG 레벨과 이미지 레벨을 함께 렌더링하도록 앱 수정
+3. 여러 이미지 레벨을 함께 렌더링하도록 앱 수정
 4. 레벨 데이터 생성 스크립트 추가
 5. 이미지 생성 API 연결
 6. 10장 배치 생성으로 확장
@@ -207,10 +207,10 @@ npm run deploy
 
 `beach_01` 레벨은 이미지 기반 레벨 1개를 게임에 연결한 첫 MVP입니다.
 
-- 원본 이미지: `public/levels/beach_01/original.png`
-- 수정 이미지: `public/levels/beach_01/modified.png`
-- 레벨 메타데이터: `public/levels/beach_01/metadata.json`
-- 게임 연결 코드: `src/App.tsx`
+- 원본 이미지: `packages/game-core/src/levels/beach_01/original.png`
+- 수정 이미지: `packages/game-core/src/levels/beach_01/modified.png`
+- 레벨 메타데이터: `packages/game-core/src/levels/beach_01/metadata.json`
+- 게임 연결 코드: `packages/game-core/src/SpotDiffGame.tsx`
 - 수정본 생성 코드: `scripts/create_beach_modified.py`
 - 정답 좌표: 1024x1536 원본 이미지 픽셀 좌표 기준
 

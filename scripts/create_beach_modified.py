@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LEVEL_DIR = ROOT / "public" / "levels" / "beach_01"
+LEVEL_DIR = ROOT / "packages" / "game-core" / "src" / "levels" / "beach_01"
 ORIGINAL = LEVEL_DIR / "original.png"
 MODIFIED = LEVEL_DIR / "modified.png"
 

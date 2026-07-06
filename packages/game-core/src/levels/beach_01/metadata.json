@@ -1,8 +1,8 @@
 {
   "id": "beach_01",
   "theme": "beach",
-  "originalImage": "/levels/beach_01/original.png",
-  "modifiedImage": "/levels/beach_01/modified.png",
+  "originalImage": "./original.png",
+  "modifiedImage": "./modified.png",
   "status": "connected_to_game",
   "imageSize": {
     "width": 1024,

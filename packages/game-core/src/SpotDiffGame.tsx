@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
-import "./App.css";
+import changedBeachImage from "./levels/beach_01/modified.png";
+import originalBeachImage from "./levels/beach_01/original.png";
+import "./SpotDiffGame.css";
 
 type Difference = {
   id: string;
@@ -11,8 +13,8 @@ type Difference = {
 
 const level = {
   title: "해변 틀린그림",
-  originalImage: "/levels/beach_01/original.png",
-  changedImage: "/levels/beach_01/modified.png",
+  originalImage: originalBeachImage,
+  changedImage: changedBeachImage,
   width: 1024,
   height: 1536,
   differences: [
@@ -49,7 +51,7 @@ function Scene({ variant }: { variant: "original" | "changed" }) {
   );
 }
 
-function App() {
+export function SpotDiffGame() {
   const [found, setFound] = useState<string[]>([]);
   const [showAnswers, setShowAnswers] = useState(false);
   const complete = found.length === level.differences.length;
@@ -120,5 +122,3 @@ function App() {
     </main>
   );
 }
-
-export default App;

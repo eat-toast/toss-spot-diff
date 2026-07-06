@@ -4,12 +4,21 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "granite dev",
-    "build": "ait build",
-    "deploy": "ait deploy",
+    "dev": "npm run dev:toss",
+    "build": "npm run build:toss",
+    "deploy": "npm run deploy:toss",
+    "dev:toss": "npm --workspace @toss-spot-diff/toss-app run dev",
+    "build:toss": "npm --workspace @toss-spot-diff/toss-app run build",
+    "deploy:toss": "npm --workspace @toss-spot-diff/toss-app run deploy",
+    "dev:ms": "npm --workspace @toss-spot-diff/microsoft-app run dev",
+    "build:ms": "npm --workspace @toss-spot-diff/microsoft-app run build",
     "lint": "eslint .",
     "format": "prettier --write ."
   },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "dependencies": {
     "@emotion/react": "^11.0.0",
     "@toss/tds-colors": "latest",

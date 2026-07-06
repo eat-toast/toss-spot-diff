@@ -1,6 +1,6 @@
 # Game Build Process
 
-This document describes how to build and extend the Toss spot-the-difference game.
+This document describes how to build and extend the shared spot-the-difference game used by the Toss and Microsoft builds.
 
 For answer coordinate rules and level QA details, always read `DIFFERENCE_GAME_NOTES.md` first.
 
@@ -12,26 +12,27 @@ Build a very small Apps in Toss game that can be tested quickly:
 2. Let the user tap differences in the right image.
 3. Count found differences.
 4. Provide an answer reveal mode for QA.
-5. Build an `.ait` artifact for Toss console upload.
+5. Build the target platform artifact.
 
 ## Project Structure
 
-- `src/App.tsx`: game state, SVG scene, difference data, hotspot rendering
-- `src/App.css`: mobile layout, side-by-side board, answer/found marker styling
-- `granite.config.ts`: Apps in Toss app metadata
-- `DIFFERENCE_GAME_NOTES.md`: coordinate rules, current answers, level QA checklist
-- `GAME_BUILD_PROCESS.md`: overall game-making workflow
+- `packages/game-core/src/SpotDiffGame.tsx`: game state, level data, hotspot rendering
+- `packages/game-core/src/SpotDiffGame.css`: mobile layout, side-by-side board, answer/found marker styling
+- `packages/game-core/src/levels`: shared level images and metadata
+- `apps/toss/granite.config.ts`: Apps in Toss app metadata
+- `apps/microsoft`: Microsoft Store/PWA app shell
+- `docs/DIFFERENCE_GAME_NOTES.md`: coordinate rules, current answers, level QA checklist
 
 ## Build Loop
 
 1. Define the level concept.
 2. Draw the original scene and changed scene.
-3. Record each answer in SVG coordinates.
+3. Record each answer in image pixel coordinates.
 4. Turn on `정답보기` and visually inspect every marker.
 5. Tap every answer and confirm score changes correctly.
 6. Run `npm run lint`.
-7. Run `npm run build`.
-8. Upload the generated `.ait` file only after visual QA passes.
+7. Run `npm run build:toss` or `npm run build:ms`.
+8. Upload the target platform artifact only after visual QA passes.
 
 ## Difference Design Rules
 
@@ -48,15 +49,15 @@ For this MVP, use 5 answers per level.
 
 ## Coordinate Workflow
 
-The scene SVG uses `viewBox="0 0 320 420"`.
+The current image-based level uses the source image pixel space.
 
 When adding a difference:
 
 1. Find the changed visual element in the right image.
-2. Choose the center point in SVG coordinates.
-3. Set `svgX`, `svgY`, and `radius` in the `differences` array.
+2. Choose the center point in image pixel coordinates.
+3. Set `x`, `y`, and `radius` in the `differences` array.
 4. Do not write hotspot positions as percentages.
-5. Let the code convert SVG coordinates to CSS percentages.
+5. Let the code convert image coordinates to CSS percentages.
 
 The exact coordinate rule lives in `DIFFERENCE_GAME_NOTES.md`.
 
@@ -74,7 +75,7 @@ Before shipping a new level:
 8. Press `다시하기`.
 9. Confirm score resets to `0/5`.
 10. Run `npm run lint`.
-11. Run `npm run build`.
+11. Run the target build command.
 
 ## Common Mistake
 
@@ -93,25 +94,22 @@ Better workflow:
 
 The next refactor should move toward data-defined scene objects so each changed object and its answer hotspot live together.
 
-## Apps in Toss Commands
+## Platform Commands
 
 Start local development:
 
 ```bash
 npm run dev
+npm run dev:toss
+npm run dev:ms
 ```
 
 Run checks:
 
 ```bash
 npm run lint
-npm run build
+npm run build:toss
+npm run build:ms
 ```
 
-The build creates:
-
-```text
-toss-spot-diff.ait
-```
-
-Upload this `.ait` file in the Apps in Toss console after QA passes.
+The Toss build creates an `.ait` artifact under `apps/toss`. The Microsoft build creates a web build under `apps/microsoft/dist`.
